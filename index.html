@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jacob Loveall — TWC Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #162032;
+    --navy-light: #1e2e42;
+    --accent: #c9a96e;
+    --accent-light: #e8d5b0;
+    --text-primary: #f0ece4;
+    --text-secondary: #9baab8;
+    --text-muted: #5c6e82;
+    --border: rgba(201, 169, 110, 0.2);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 4rem; background: rgba(13,27,42,0.93); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--accent); letter-spacing: 0.04em; text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 0.85rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.25s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  section { padding: 6rem 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 4rem; }
+
+  #home { display: flex; align-items: center; background: radial-gradient(ellipse at 70% 40%, rgba(201,169,110,0.07) 0%, transparent 60%), var(--navy); min-height: 100vh; padding-top: 8rem; }
+  .hero-eyebrow { display: inline-block; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--border); padding: 0.35rem 1rem; border-radius: 2rem; margin-bottom: 1.75rem; }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 700; line-height: 1.05; color: var(--text-primary); margin-bottom: 1.25rem; }
+  .hero-name span { color: var(--accent); }
+  .hero-tagline { font-size: 1.1rem; color: var(--text-secondary); max-width: 540px; margin-bottom: 2.5rem; font-weight: 300; line-height: 1.85; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { display: inline-block; padding: 0.8rem 2rem; background: var(--accent); color: var(--navy); text-decoration: none; font-weight: 500; font-size: 0.9rem; letter-spacing: 0.04em; border-radius: 2px; transition: opacity 0.2s, transform 0.2s; }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-outline { display: inline-block; padding: 0.8rem 2rem; border: 1px solid var(--border); color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.04em; border-radius: 2px; transition: border-color 0.2s, color 0.2s; }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-divider { width: 60px; height: 1px; background: var(--accent); margin: 3rem 0 1.5rem; opacity: 0.5; }
+  .hero-stats { display: flex; gap: 3rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  #about { background: var(--navy-mid); padding: 5rem 0; }
+  .section-label { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--text-primary); margin-bottom: 1.5rem; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text { color: var(--text-secondary); font-size: 1rem; line-height: 1.85; }
+  .about-text p + p { margin-top: 1.2rem; }
+  .about-skills-title { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag { font-size: 0.78rem; color: var(--accent-light); border: 1px solid var(--border); padding: 0.3rem 0.8rem; border-radius: 2rem; background: rgba(201,169,110,0.05); }
+
+  #work { background: var(--navy); padding: 5rem 0 6rem; }
+  .work-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; }
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .work-card { background: var(--navy-light); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; transition: transform 0.25s, border-color 0.25s; cursor: pointer; display: flex; flex-direction: column; }
+  .work-card:hover { transform: translateY(-4px); border-color: rgba(201,169,110,0.5); }
+  .work-card.featured { grid-column: span 2; }
+  .work-thumb { height: 200px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .work-thumb.t1 { background: linear-gradient(135deg, #1a2a3d 0%, #0f1d2e 100%); }
+  .work-thumb.t2 { background: linear-gradient(135deg, #1e2a1a 0%, #0f1d10 100%); }
+  .work-thumb.t3 { background: linear-gradient(135deg, #2a1a1a 0%, #1d0f0f 100%); }
+  .work-thumb.t4 { background: linear-gradient(135deg, #1a1a2a 0%, #0f0f1d 100%); }
+  .thumb-icon { font-size: 3rem; opacity: 0.6; }
+  .thumb-badge { position: absolute; top: 1rem; right: 1rem; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 2rem; font-weight: 500; }
+  .badge-new { background: rgba(201,169,110,0.2); color: var(--accent); border: 1px solid var(--border); }
+  .badge-course { background: rgba(148,163,184,0.15); color: var(--text-secondary); border: 1px solid rgba(148,163,184,0.2); }
+  .badge-creative { background: rgba(180,120,120,0.15); color: #d4a0a0; border: 1px solid rgba(180,120,120,0.2); }
+  .work-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .work-type { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .work-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 500; color: var(--text-primary); margin-bottom: 0.6rem; line-height: 1.3; }
+  .work-desc { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65; flex: 1; }
+  .work-expand { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; font-size: 0.78rem; color: var(--accent); letter-spacing: 0.06em; cursor: pointer; background: none; border: none; font-family: inherit; padding: 0; transition: gap 0.2s; }
+  .work-expand:hover { gap: 0.65rem; }
+
+  #resume { background: var(--navy-mid); padding: 5rem 0; }
+  .resume-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2.5rem; }
+  .resume-col-title { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+  .resume-item { margin-bottom: 1.75rem; }
+  .resume-item-title { font-weight: 500; color: var(--text-primary); font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .resume-item-sub { font-size: 0.82rem; color: var(--accent); margin-bottom: 0.35rem; }
+  .resume-item-date { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.04em; }
+  .resume-item-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+  .resume-actions { display: flex; gap: 1rem; margin-top: 2rem; }
+  .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1rem; }
+  .comp-item { font-size: 0.82rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem; }
+  .comp-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  #connect { background: var(--navy); padding: 5rem 0; text-align: center; }
+  .connect-inner { max-width: 600px; margin: 0 auto; }
+  .connect-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem; }
+  .connect-sub { color: var(--text-secondary); font-size: 1rem; margin-bottom: 2.5rem; font-weight: 300; }
+  .connect-links { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; }
+  .connect-link { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.5rem; border: 1px solid var(--border); border-radius: 2px; text-decoration: none; color: var(--text-secondary); font-size: 0.88rem; letter-spacing: 0.04em; transition: border-color 0.2s, color 0.2s; }
+  .connect-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  footer { background: var(--navy-mid); border-top: 1px solid var(--border); padding: 1.75rem 4rem; display: flex; align-items: center; justify-content: space-between; }
+  .footer-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--accent); }
+  .footer-copy { font-size: 0.78rem; color: var(--text-muted); }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px); align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--navy-light); border: 1px solid var(--border); border-radius: 6px; max-width: 640px; width: 90%; max-height: 82vh; overflow-y: auto; padding: 2.5rem; position: relative; }
+  .modal-close { position: absolute; top: 1.25rem; right: 1.25rem; background: none; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer; transition: color 0.2s; }
+  .modal-close:hover { color: var(--accent); }
+  .modal-tag { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1rem; line-height: 1.25; }
+  .modal-body { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.85; }
+  .modal-body p + p { margin-top: 1rem; }
+  .modal-meta { display: flex; gap: 1.5rem; margin: 1.5rem 0; padding: 1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .modal-meta-item label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem; }
+  .modal-meta-item span { font-size: 0.85rem; color: var(--accent); }
+  .modal-highlight { color: var(--accent); font-weight: 500; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .container { padding: 0 1.5rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    .work-card.featured { grid-column: span 1; }
+    .about-grid, .resume-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">J.L.</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#connect">Connect</a></li>
+  </ul>
+</nav>
+
+<section id="home">
+  <div class="container">
+    <div class="hero-eyebrow">Technical Writing &amp; Communication · UMN 2026</div>
+    <h1 class="hero-name">Jacob<br><span>Loveall.</span></h1>
+    <p class="hero-tagline">I write to make complex things clear whether it's a usability report, a policy brief, or a screenplay.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#connect" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Years at UMN</div>
+      </div>
+      <div>
+        <div class="stat-num">5</div>
+        <div class="stat-label">Work Samples</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Leadership Roles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">My Story</h2>
+    <div class="about-grid">
+      <div>
+        <div class="about-text">
+          <p>I'm a senior Technical Writing and Communication student at the University of Minnesota, and I've spent four years learning how to make complicated topics easy to understand and care about. That's what drew me to TWC in the first place, and those are skills that can be applied in almost every room you walk into.</p>
+          <p>My work spans a lot of different formats: usability research, policy writing, creative screenwriting, and document design.  I want the person on the other end of my writing to walk away with exactly what they need, whether that's a recommendation they can act on, something that makes them feel something, or a document that is readable and makes sense.</p>
+          <p>Outside of school I've led a fraternity chapter, contributed to a scientific journal, coached at a swim school, and written screenplays I genuinely hope to make one day. I've always been the kind of person who takes things seriously and figures out how to get them done, and that's the mindset I'll bring to whatever comes next.</p>
+        </div>
+      </div>
+      <div>
+        <p class="about-skills-title">Core Competencies</p>
+        <div class="skills-grid">
+          <span class="skill-tag">Technical Writing</span>
+          <span class="skill-tag">Usability Testing</span>
+          <span class="skill-tag">Document Design</span>
+          <span class="skill-tag">UX Research</span>
+          <span class="skill-tag">Policy Writing</span>
+          <span class="skill-tag">Content Strategy</span>
+          <span class="skill-tag">Audience Analysis</span>
+          <span class="skill-tag">Rhetorical Theory</span>
+          <span class="skill-tag">Creative Writing</span>
+          <span class="skill-tag">Data Analysis</span>
+          <span class="skill-tag">Critical Thinking</span>
+          <span class="skill-tag">Team Leadership</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="container">
+    <div class="work-header">
+      <div>
+        <p class="section-label">Portfolio</p>
+        <h2 class="section-title">Selected Work</h2>
+      </div>
+    </div>
+    <div class="work-grid">
+
+      <div class="work-card featured" onclick="openModal('modal-capstone')">
+        <div class="work-thumb t1">
+          <span class="thumb-icon">📖</span>
+          <span class="thumb-badge badge-new">Capstone Project</span>
+        </div>
+        <div class="work-body">
+          <div class="work-type">Individual Capstone · Document Design · LibreOffice</div>
+          <h3 class="work-title">TWC Freshman Survival Guide</h3>
+          <p class="work-desc">A print-ready booklet for incoming Technical Writing and Communication freshmen at UMN. Built from faculty interviews and student experience. </p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <button class="work-expand">View Details →</button>
+            <a href="Capstone_FP_draft_2.pdf" target="_blank" class="work-expand" onclick="event.stopPropagation()">View Document ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card" onclick="openModal('modal-usability')">
+        <div class="work-thumb t2">
+          <span class="thumb-icon">🔍</span>
+          <span class="thumb-badge badge-course">Coursework</span>
+        </div>
+        <div class="work-body">
+          <div class="work-type">UX Research · WRIT 4501</div>
+          <h3 class="work-title">Usability Test Report: Minneapolis College Student Portal</h3>
+          <p class="work-desc">Led usability testing on Minneapolis College's student portal, identified critical navigation failures across five participants, and delivered five actionable recommendations backed by data and UX theory.</p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <button class="work-expand">View Details →</button>
+            <a href="_Usability_Test_Report_for_Minneapolis_College.pdf" target="_blank" class="work-expand" onclick="event.stopPropagation()">View Document ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card" onclick="openModal('modal-screenplay')">
+        <div class="work-thumb t3">
+          <span class="thumb-icon">🎬</span>
+          <span class="thumb-badge badge-creative">Creative Work</span>
+        </div>
+        <div class="work-body">
+          <div class="work-type">Screenwriting · Short Film Script</div>
+          <h3 class="work-title">Seeking Human Kindness</h3>
+          <p class="work-desc">A short film script about grief, memory, and what keeps a person going. Written to make the audience feel something specific as well as structured to prove that storytelling is strategy.</p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <button class="work-expand">View Details →</button>
+            <a href="Seeking_Human_Kindness_Final_Rough_Draft.pdf" target="_blank" class="work-expand" onclick="event.stopPropagation()">View Script ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card" onclick="openModal('modal-policy')">
+        <div class="work-thumb t4">
+          <span class="thumb-icon">📄</span>
+          <span class="thumb-badge badge-course">Coursework</span>
+        </div>
+        <div class="work-body">
+          <div class="work-type">Policy Writing · EEB 3001</div>
+          <h3 class="work-title">Maui Island Wildfire Policy Brief</h3>
+          <p class="work-desc">A research backed policy brief analyzing the 2023 Maui wildfire disaster and proposing a concrete, layered response to prevent future tragedies.</p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <button class="work-expand">View Details →</button>
+            <a href="Island_Wildfire_Policy_Brief_Final-2.pdf" target="_blank" class="work-expand" onclick="event.stopPropagation()">View Document ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card" onclick="openModal('modal-mudac')">
+        <div class="work-thumb t1" style="background:linear-gradient(135deg,#1a2d1a 0%,#0f1d10 100%);">
+          <span class="thumb-icon">📊</span>
+          <span class="thumb-badge badge-course">Coursework</span>
+        </div>
+        <div class="work-body">
+          <div class="work-type">Data Analytics · MUDAC 2024 · Visualization</div>
+          <h3 class="work-title">Minnesota Crop Production Analysis — MUDAC 2024</h3>
+          <p class="work-desc">A competitive data analytics presentation analyzing Minnesota crop production patterns, fertilizer utilization, and soil quality across all nine agricultural districts, built for the 2024 MUDAC regional competition.</p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <button class="work-expand">View Details →</button>
+            <a href="MUDAC-3.pdf" target="_blank" class="work-expand" onclick="event.stopPropagation()">View Slides ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="container">
+    <p class="section-label">Background</p>
+    <h2 class="section-title">Resume</h2>
+    <div class="resume-actions">
+      <a href="Jacob_Loveall_Resume-11.pdf" target="_blank" class="btn-primary">Download Resume (PDF)</a>
+      <a href="https://linkedin.com/in/YOUR-LINKEDIN-URL" target="_blank" class="btn-outline">LinkedIn Profile ↗</a>
+    </div>
+    <div class="resume-grid">
+      <div>
+        <p class="resume-col-title">Education</p>
+        <div class="resume-item">
+          <div class="resume-item-title">B.S. Technical Writing and Communication</div>
+          <div class="resume-item-sub">University of Minnesota, College of Liberal Arts</div>
+          <div class="resume-item-date">Expected May 2026 · Minneapolis, MN</div>
+          <div class="resume-item-desc">Coursework includes Usability and Human Factors in Technical Communication, Writing with Digital Technologies, and advanced writing seminars. Focus on document design, UX research, and professional communication.</div>
+        </div>
+
+        <p class="resume-col-title" style="margin-top:2rem;">Work Experience</p>
+        <div class="resume-item">
+          <div class="resume-item-title">Deck Supervisor</div>
+          <div class="resume-item-sub">Gopher Swim School · Minneapolis, MN</div>
+          <div class="resume-item-date">September 2024 – Present</div>
+          <div class="resume-item-desc">Supervise daily pool operations for 100+ swimmers and 15 staff per shift. Train instructors, coordinate scheduling, respond to on-deck incidents, and enforce safety standards.</div>
+        </div>
+        <div class="resume-item">
+          <div class="resume-item-title">Waiter</div>
+          <div class="resume-item-sub">The Briar · Minneapolis, MN</div>
+          <div class="resume-item-date">April – September 2025</div>
+          <div class="resume-item-desc">Managed 20+ tables per shift in a fast-paced environment. Resolved customer concerns professionally and collaborated across kitchen and front-of-house teams during peak hours.</div>
+        </div>
+        <div class="resume-item">
+          <div class="resume-item-title">Catch Basin Technician</div>
+          <div class="resume-item-sub">MMCD · St. Paul, MN</div>
+          <div class="resume-item-date">April – September 2024</div>
+          <div class="resume-item-desc">Identified, treated, and sampled mosquito larvae. Tested mosquitoes for West Nile Virus in lab. Educated the public on mosquito safety practices.</div>
+        </div>
+      </div>
+      <div>
+        <p class="resume-col-title">Volunteer &amp; Leadership</p>
+        <div class="resume-item">
+          <div class="resume-item-title">Chapter President</div>
+          <div class="resume-item-sub">Beta Theta Pi · Minneapolis, MN</div>
+          <div class="resume-item-date">October 2024 – December 2025</div>
+          <div class="resume-item-desc">Appointed by chapter members. Planned and oversaw multiple events per semester, led various teams and committees within the organization.</div>
+        </div>
+        <div class="resume-item">
+          <div class="resume-item-title">Board Member</div>
+          <div class="resume-item-sub">PASTCF · Chicago, IL</div>
+          <div class="resume-item-date">September 2022 – Present</div>
+          <div class="resume-item-desc">Oversee editing and distribution of the quarterly journal SciTech (150+ subscriptions). Contribute written articles to each issue.</div>
+        </div>
+        <div class="resume-item">
+          <div class="resume-item-title">Project Leader</div>
+          <div class="resume-item-sub">UMN Compost Project · Minneapolis, MN</div>
+          <div class="resume-item-date">January – May 2024</div>
+          <div class="resume-item-desc">Led a team implementing composting policies for on-campus apartments. Wrote and reviewed educational policy documents and held regular tenant meetings.</div>
+        </div>
+        <div class="resume-item">
+          <div class="resume-item-title">Usability Tester</div>
+          <div class="resume-item-sub">Minneapolis Public College · Minneapolis, MN</div>
+          <div class="resume-item-date">September – December 2025</div>
+          <div class="resume-item-desc">Conducted usability testing on student portal, analyzed user data, synthesized findings into actionable recommendations, and presented insights in a professional setting.</div>
+        </div>
+
+        <p class="resume-col-title" style="margin-top:2rem;">Tools &amp; Skills</p>
+        <div class="skills-grid" style="margin-top:1rem;">
+          <span class="skill-tag">LibreOffice</span>
+          <span class="skill-tag">Adobe Premiere</span>
+          <span class="skill-tag">Scribus</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">DITA</span>
+          <span class="skill-tag">Microsoft Office</span>
+        </div>
+
+        <p class="resume-col-title" style="margin-top:2rem;">Core Competencies</p>
+        <div class="comp-grid">
+          <div class="comp-item"><span class="comp-dot"></span> Technical Writing</div>
+          <div class="comp-item"><span class="comp-dot"></span> Usability Testing</div>
+          <div class="comp-item"><span class="comp-dot"></span> Document Design</div>
+          <div class="comp-item"><span class="comp-dot"></span> UX Research</div>
+          <div class="comp-item"><span class="comp-dot"></span> Policy Writing</div>
+          <div class="comp-item"><span class="comp-dot"></span> Critical Thinking</div>
+          <div class="comp-item"><span class="comp-dot"></span> Audience Analysis</div>
+          <div class="comp-item"><span class="comp-dot"></span> Team Leadership</div>
+          <div class="comp-item"><span class="comp-dot"></span> Content Strategy</div>
+          <div class="comp-item"><span class="comp-dot"></span> Creative Writing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="container">
+    <div class="connect-inner">
+      <p class="section-label" style="text-align:center;">Let's Talk</p>
+      <h2 class="connect-title">Open to Opportunities</h2>
+      <p class="connect-sub">I'm actively looking for entry-level positions in technical writing, UX writing, content strategy, strategic communication, and consulting. If something I've made caught your eye, reach out.</p>
+      <div class="connect-links">
+        <a href="mailto:lovea009@umn.edu" class="connect-link"><span>✉️</span> lovea009@umn.edu</a>
+        <a href="https://linkedin.com/in/YOUR-LINKEDIN-URL" target="_blank" class="connect-link"><span>💼</span> LinkedIn Profile</a>
+        <a href="Jacob_Loveall_Resume-11.pdf" target="_blank" class="connect-link"><span>📄</span> Download Resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Jacob Loveall</span>
+  <span class="footer-copy">© 2026 · TWC Portfolio · University of Minnesota</span>
+</footer>
+
+<!-- MODAL: CAPSTONE -->
+<div class="modal-overlay" id="modal-capstone" onclick="closeModalOutside(event,'modal-capstone')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-capstone')">✕</button>
+    <div class="modal-tag">Individual Capstone · WRIT 4999 · Document Design</div>
+    <h3 class="modal-title">TWC Freshman Survival Guide</h3>
+    <div class="modal-meta">
+      <div class="modal-meta-item"><label>Course</label><span>WRIT 4999 Capstone</span></div>
+      <div class="modal-meta-item"><label>Year</label><span>2026</span></div>
+      <div class="modal-meta-item"><label>Tool</label><span>LibreOffice</span></div>
+      <div class="modal-meta-item"><label>Type</label><span>Original / Newly Created</span></div>
+    </div>
+    <div class="modal-body">
+      <p>I designed and formatted the <span class="modal-highlight">TWC Freshman Survival Guide</span> as a print-ready PDF using LibreOffice, adhering to professional publishing norms throughout. The content is built from three informational interviews I conducted with TWC faculty — including professors Brigette Mussack and Lee-Ann Breuch — and a graduating senior, distilling their insight into practical, direct advice incoming students can actually use.</p>
+      <p>The guide covers what the major really is (and what people get wrong about it), how to succeed academically without overloading yourself, what AI means for the field, how to network early, and what makes students stand out to employers. The tone is intentionally approachable — the kind of thing you'd want someone to hand you on day one, not something that reads like a brochure.</p>
+      <p><span class="modal-highlight">Skills demonstrated:</span> Document design, LibreOffice formatting, publishing standards, interview-based research, audience-centered writing, content organization.</p>
+      <p style="margin-top:1.5rem;"><a href="Capstone_FP_draft_2.pdf" target="_blank" style="color:var(--accent);text-decoration:none;font-size:0.88rem;letter-spacing:0.04em;">↗ View Full Document (PDF)</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: USABILITY -->
+<div class="modal-overlay" id="modal-usability" onclick="closeModalOutside(event,'modal-usability')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-usability')">✕</button>
+    <div class="modal-tag">Coursework · WRIT 4501 · UX Research</div>
+    <h3 class="modal-title">Usability Test Report: Minneapolis College Student Portal</h3>
+    <div class="modal-meta">
+      <div class="modal-meta-item"><label>Course</label><span>Usability &amp; Human Factors</span></div>
+      <div class="modal-meta-item"><label>Year</label><span>Fall 2025</span></div>
+      <div class="modal-meta-item"><label>Team</label><span>UX &amp; the City</span></div>
+      <div class="modal-meta-item"><label>SUS Score</label><span>47 / 100</span></div>
+    </div>
+    <div class="modal-body">
+      <p>For my Usability and Human Factors course, my team conducted a full usability evaluation of Minneapolis College's Current Student Page, the hub students use for financial aid, tutoring, transfer info, and campus resources. Our central question was "can students actually get what they need without intense frustration?"</p>
+      <p>Short answer: no. We ran five participants through four realistic task scenarios using a think-aloud protocol, recorded time-on-task, categorized critical and noncritical errors, and scored the site with the industry-standard <span class="modal-highlight">System Usability Scale (SUS)</span>. The site came back with a 47 out of 100 — well below the benchmark of 68. Not a single participant completed all tasks cleanly.</p>
+      <p>The core issues were consistent across the board: overloaded accordion navigation, inconsistently grouped content, login walls with no warning, and information buried so deep that in Scenario 3, <span class="modal-highlight">zero out of five participants</span> could locate technical course transfer requirements at all.</p>
+      <p>Our report delivered five concrete, research-grounded recommendations — simplifying the layout hierarchy, consolidating related content, labeling login-restricted links, creating section-level FAQs, and adding an AI chatbot all of which are rooted in Gestalt psychology, Nielsen's usability heuristics, and Barnum's user-centered design principles.</p>
+      <p><span class="modal-highlight">Skills demonstrated:</span> Usability testing methodology, user research, data analysis, technical report writing, rhetorical theory, actionable recommendation development.</p>
+      <p style="margin-top:1.5rem;"><a href="_Usability_Test_Report_for_Minneapolis_College.pdf" target="_blank" style="color:var(--accent);text-decoration:none;font-size:0.88rem;letter-spacing:0.04em;">↗ View Full Report (PDF)</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SCREENPLAY -->
+<div class="modal-overlay" id="modal-screenplay" onclick="closeModalOutside(event,'modal-screenplay')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-screenplay')">✕</button>
+    <div class="modal-tag">Creative Work · Screenwriting · Short Film</div>
+    <h3 class="modal-title">Seeking Human Kindness</h3>
+    <div class="modal-meta">
+      <div class="modal-meta-item"><label>Format</label><span>Short Film Script</span></div>
+      <div class="modal-meta-item"><label>Co-written with</label><span>Rob Schimerowski</span></div>
+      <div class="modal-meta-item"><label>Type</label><span>Creative / Personal</span></div>
+    </div>
+    <div class="modal-body">
+      <p>I've been writing screenplays as a creative outlet throughout college, and I include this one because it shows something my academic work doesn't always get to: emotional intelligence, and the ability to engineer a very specific response from an audience.</p>
+      <p><span class="modal-highlight">Seeking Human Kindness</span> follows Zach, a man living on the streets of Minneapolis who spends a day walking the city. Each location triggers a memory of his late fiancée, Hanna, and the script moves between present and past, letting the audience piece together who Zach was, what he lost, and why he keeps going. Nothing is explained directly. The audience has to earn it.</p>
+      <p>The story is built around a single recurring image: peanuts. Hanna used to flick them at Zach to get his attention. By the final scene, when Zach pours a handful in front of her gravestone and flicks a few around the headstone. That kind of setup and payoff takes deliberate planning. The same planning that makes any piece of communication work.</p>
+      <p>Writing this required a deep understanding of the audience, calculated decisions about what to show and what to withhold, and a structure built to earn its emotional ending.</p>
+      <p style="margin-top:1.5rem;"><a href="Seeking_Human_Kindness_Final_Rough_Draft.pdf" target="_blank" style="color:var(--accent);text-decoration:none;font-size:0.88rem;letter-spacing:0.04em;">↗ View Full Script (PDF)</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: POLICY -->
+<div class="modal-overlay" id="modal-policy" onclick="closeModalOutside(event,'modal-policy')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-policy')">✕</button>
+    <div class="modal-tag">Coursework · EEB 3001 · Policy Writing</div>
+    <h3 class="modal-title">Maui Island Wildfire Policy Brief</h3>
+    <div class="modal-meta">
+      <div class="modal-meta-item"><label>Course</label><span>EEB 3001</span></div>
+      <div class="modal-meta-item"><label>Subject</label><span>2023 Maui Wildfires</span></div>
+      <div class="modal-meta-item"><label>Lives lost</label><span>102 confirmed</span></div>
+      <div class="modal-meta-item"><label>Type</label><span>Policy Analysis</span></div>
+    </div>
+    <div class="modal-body">
+      <p>I visited Lahaina the summer before the fires. A few months later I watched it burn to the ground in under 20 minutes on the news. 102 people died. I wanted to understand why it spread so fast, and whether any of it could have been prevented.</p>
+      <p>The brief identifies three structural contributors to the disaster's speed: <span class="modal-highlight">island wind dynamics</span> driven by sea breezes and air pressure differentials between ocean and elevation; <span class="modal-highlight">non-native flammable grasses</span> imported from Africa — buffelgrass, Guinea grass, molasses grass — that burn hotter and faster than anything native to Maui; and <span class="modal-highlight">geographic isolation</span>, which both cut off evacuation routes and delayed outside assistance by four or more hours.</p>
+      <p>The policy response I drew up has three components: requiring fire-resistant materials in at least 50% of rebuilt structures per NFPA standards, strategically spacing buildings to create natural firebreaks across Lahaina's connected layout, gradually reintroducing native grasses over decades without disrupting the fragile island ecosystem, and establishing a coordinated inter-island emergency boat network so residents aren't left jumping into the ocean again.</p>
+      <p>Research spanned Pacific island ecology studies, DBEDT economic impact reports, and the Maui County Hazard Mitigation Plan. The goal was a brief that could hold weight in a real policy conversation.</p>
+      <p><span class="modal-highlight">Skills demonstrated:</span> Policy writing, research synthesis, real-world crisis analysis, multi-layered recommendation development, data-informed argumentation.</p>
+      <p style="margin-top:1.5rem;"><a href="Island_Wildfire_Policy_Brief_Final-2.pdf" target="_blank" style="color:var(--accent);text-decoration:none;font-size:0.88rem;letter-spacing:0.04em;">↗ View Full Brief (PDF)</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: MUDAC -->
+<div class="modal-overlay" id="modal-mudac" onclick="closeModalOutside(event,'modal-mudac')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-mudac')">✕</button>
+    <div class="modal-tag">Coursework · MUDAC 2024 · Data Analytics &amp; Visualization</div>
+    <h3 class="modal-title">Minnesota Crop Production Analysis — MUDAC 2024</h3>
+    <div class="modal-meta">
+      <div class="modal-meta-item"><label>Competition</label><span>MUDAC 2024</span></div>
+      <div class="modal-meta-item"><label>Team</label><span>Rimberio Co</span></div>
+      <div class="modal-meta-item"><label>Focus</label><span>Agricultural Data</span></div>
+      <div class="modal-meta-item"><label>Type</label><span>Competitive Analytics</span></div>
+    </div>
+    <div class="modal-body">
+      <p>MUDAC, the Midwest Undergraduate Data Analytics Competition, is a regional collegiate data analytics competition where teams are given a real-world dataset and tasked with producing meaningful, actionable insights through visualization and modeling. In 2024, the dataset centered on Minnesota agricultural production.</p>
+      <p>The challenge was to make sense of a complex, multidimensional dataset spanning over a decade of crop output, fertilizer usage, and soil quality data across all nine of Minnesota's agricultural districts. The data covered corn, soybeans, and sugar beets uncoincedentially the state's three most dominant crops, and required us to analyze not just yield patterns but the underlying economic and environmental factors driving them.</p>
+      <p>My role centered on <span class="modal-highlight">data visualization and communication</span>: translating raw statistical outputs into a coherent, visually compelling story that a non-specialist audience could follow. I worked across multiple chart types — treemaps, area charts, bubble diagrams, and stacked bar charts — to surface patterns in fertilizer composition, crop GDP distribution, and the correlation between soil quality (CPI) and district-level agricultural output. The presentation also included a predictive model using mutual information scoring to identify the most influential factors on crop yield by type.</p>
+      <p>Key findings included the identification of <span class="modal-highlight">West Central Minnesota</span> as the state's highest-producing agricultural district ($2.91B), a strong positive relationship between soil CPI and district GDP, and the outsized influence of average temperature on corn yield relative to other factors. The work required synthesizing multiple data sources, coordinating findings across teammates, and presenting confidently under competition conditions.</p>
+      <p><span class="modal-highlight">Skills demonstrated:</span> Data visualization, analytical communication, audience-centered design, statistical interpretation, team collaboration, competitive presentation.</p>
+      <p style="margin-top:1.5rem;"><a href="MUDAC-3.pdf" target="_blank" style="color:var(--accent);text-decoration:none;font-size:0.88rem;letter-spacing:0.04em;">↗ View Full Presentation (PDF)</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+  function closeModalOutside(e, id) { if (e.target === document.getElementById(id)) closeModal(id); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => { m.classList.remove('open'); document.body.style.overflow = ''; });
+    }
+  });
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : ''; });
+  });
+</script>
+</body>
+</html>
